@@ -3,7 +3,7 @@
 Materials for the Oct 2025 iteration of OOP.
 
 - This week's exercises are in [EXERCISES.md](EXERCISES.md).
-- A sample assignment is in [oop-assignment-template.pdf](oop-assignment-template.pdf).
+- A sample assignment is in [sample-oop-assignment.pdf](sample-oop-assignment.pdf).
 
 The repository for this is: https://github.com/sg495/oop-course-2025-10
 
