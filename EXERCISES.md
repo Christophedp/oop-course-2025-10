@@ -1,7 +1,7 @@
 # OOP Exercises
 
 This week's exercises will guide you through a mock implementation of a basic backend for online marketplaces.
-In tackling the exercises, you might wish to follow the specifications given in the [Assignment Template](./oop-assignment-template.pd).
+In tackling the exercises, you might wish to follow the specifications given in the [Sample Assignment](./sample-oop-assignment.pd).
 
 You should read the [Specification](#specification) and then proceed to follow the steps listed under [Implementation](#implementation).
 The afternoons Tue-Thu 2pm-5pm will be dedicated to the exercises, so you can work through the implementation at your own pace.
