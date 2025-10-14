@@ -4,6 +4,7 @@ A script with several basic examples of classes and objects.
 # Module docstring (describes the whole file).
 
 # Python strings are single/double quoted, no difference
+from collections.abc import Iterable
 from math import gcd
 
 
@@ -342,3 +343,48 @@ real_size_of_frac = (
 )
 print(f"{real_size_of_frac = }") # 304
 # Most of the size is from frac.__dict__ (see tomorrow for __dict__ and __slots__).
+
+
+# After the bell:
+
+class TruncatableVector:
+    """
+    A terrible implementation of a terrible idea.
+    But it makes the right point.
+    """
+
+    __data: tuple[int, ...]
+    # A really wasteful way to store integers (but at least immutable...)
+
+    def __init__(self, data: Iterable[int]) -> None:
+        self.__data = tuple(data)
+
+    @property
+    def data(self) -> tuple[int, ...]:
+        """Readonly access to the vector components."""
+        return self.__data
+
+    @property
+    def dim(self) -> int:
+        """Vector dimension, derived from data."""
+        return len(self.__data)
+        # Behaves like an attribute, but not stored anywhere.
+    
+    # At least, dim is readonly, so maybe you don't dislike it...
+    # ... but is it.
+
+    @dim.setter
+    def dim(self, new_dim: int) -> None:
+        """
+        Sets the vector dimension by truncation/zero-padding.
+        
+        If you set the dimension to a value, and you then immediately
+        read the dimension, you get the value you just set (as expected).
+        """
+        if new_dim < 0:
+            raise ValueError("Dimension cannot be negative.")
+        if new_dim < self.dim:
+            self.__data = self.__data[:new_dim]
+        elif new_dim > self.dim:
+            self.__data = self.__data + (0,) * (new_dim - self.dim)
+            #                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^ zero padding
