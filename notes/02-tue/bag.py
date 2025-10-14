@@ -9,6 +9,21 @@ from collections.abc import Hashable, Iterable # Do not import from typing modul
 # For lists, equality have been re-implented to be value based, not "id based".
 # Hash was not re-implemented, therefore lists are unhashable.
 
+# Python does not copy. We just pass references around.
+# Remember, there are no values - just objects on the heap and references to them.
+
+# Generator is a function that keeps state.
+# This is the standard way to implement iterators in Python.
+
+# Throw-away variable name: _. This will prevent type checking.
+
+# Assert statements can be ignored by compiler in production.
+# This is done in -O mode, i.e python -O file.py.
+# They can be put anywhere! Super useful for debugging.
+# Not to validate user data.
+
+# __slots__ are the right choice for most classes.
+
 
 class Bag[Item: Hashable]:
     # Generic type Item, i.e. parametric polymorphism.
@@ -39,17 +54,38 @@ class Bag[Item: Hashable]:
             self.add(item)
 
         return self
-    
+
     def add(self, item: Item) -> None:
         """
         Add item to bag.
         """
-        counts = self._counts
-        if item in counts:
-            counts[item] += 1
-        else:
-            counts[item] = 1
+        # Delegate counting responsibility to count method.
+        self._counts[item] = self.count(item) + 1
+        # if item in counts:
+            # counts[item] += 1
+        # else:
+            # counts[item] = 1
+
+    def count(self, item: Item) -> int:
+        """
+        Count occurrences of item in bag.
+        """
+        return self._counts.get(item, 0)
     
+    def remove(self, item: Item) -> None:
+        """
+        Remove one occurrence of item from bag.
+        Raise ValueError if item not in bag.
+        """
+        item_count = self.count(item)
+        if item_count == 0:
+            raise ValueError(f"Item not in bag: {item}")
+        
+        if item_count == 1:
+            del self._counts[item]
+        else:
+            self._counts[item] = item_count - 1
+
 
 class SortedBag[Item](Bag[Item]):
     """
@@ -63,3 +99,9 @@ class SortedBag[Item](Bag[Item]):
 
 
 bag = Bag(["a", "b", "a"])
+
+bag_copy = Bag(bag) # This can be done for collections.
+                    # Can be a nice way to ensure efficient copying.
+                    # But include this info in the docstring
+                    # MOST LIKELY NOT FOR ASSIGNMENT
+
