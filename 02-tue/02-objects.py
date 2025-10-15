@@ -4,6 +4,10 @@ A structured discussion of the anatomy of objects in Python.
 from __future__ import annotations
 # Allows you to reference classes for static typechecking within their own scope.
 # It will be fixed in Python 3.14 (🤞).
+# If you don't include this import, types that don't yet exist can be specified
+# by "forward reference", i.e. by writing them as a string which the typechecker
+# will later try to interpret with the correct type.
+
 
 # Quick note: Classes in Python are themselves objects,
 #             constructed dynamically when the module code is executed the 1st time.
