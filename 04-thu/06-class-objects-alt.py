@@ -154,6 +154,9 @@ class Int(Frac):
     def __mod__(self, other: Int) -> Int:
         return Int(int(self)%int(other))
 
+f = Frac.from_float(4/3) # f: Frac
+i = Int.from_float(4/3) # i: Int, because return of from_float is Self, not Frac
+
 print(f"{Frac.from_float(4/3) = }")
 # Frac.from_float(4/3) = Frac(13333, 10000)
 
