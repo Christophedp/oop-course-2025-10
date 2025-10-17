@@ -4,7 +4,7 @@ from abc import abstractmethod
 from collections.abc import Iterator
 from contextlib import contextmanager
 from types import MappingProxyType, TracebackType
-from typing import Any, Callable, Final, Generic, Literal, ParamSpec, Protocol, Self, TypeVar, TypedDict, Unpack
+from typing import Protocol, Self, TypedDict, Unpack
 
 # Context managers are typically used to handle resource acquisition and release,
 # as part of with (or with-as) statements.
@@ -178,9 +178,3 @@ with options(display_prec=6):
     print(f"With {options.data["display_prec"] = }: {display(x) = }")
 # With options.data["display_prec"] = 6: display(x) = '0.333333'
 print(f"{options.data["display_prec"] = }") # options.data["display_prec"] = 3
-
-# An attempt at making a (simplified) version of contextmanager
-# Bonus: an example of a decorator which takes a function and returns a class.
-
-# TODO: add to this file
-

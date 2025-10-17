@@ -22,8 +22,10 @@ Class decorators:
 - @dataclass
 
 They all have the property that they take a function (resp. class) and they return
-a (usually different) function (resp. class). But the return type can be anything,
-and it will be assigned to the name.
+a (usually different) function (resp. class).
+However, the return type can be anything, and it will be assigned to the name.
+An example of this is @contextmanager, which takes a function and returns a context
+manager object.
 
 I say that they are defined by functions, but really classes work as well, because
 a class object is a function (the constructor function).
@@ -107,19 +109,3 @@ def fibonacci(n: int) -> int:
 
 print(f"{fibonacci(100) = }")
 # fibonacci(100) = 354224848179261915075
-
-
-# Example 3: Object recipes.
-
-# == Builder Pattern ==
-# Some objects are difficult to construct all in one go,
-# so a pattern people use in OOP is to allow objects to be
-# created gradually, by defining a builder object with methods
-# that progressively create the final object.
-
-# Sometimes you want to be able to construct the object gradually,
-# but without having to keep a builder object around.
-# Instead, you make a "recipe" (a function) which uses the builder object internally,
-# and then you wrap it in a decorator which creates the final object.
-
-# TODO: I'll write a nice example an push it.
