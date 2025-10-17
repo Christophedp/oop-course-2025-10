@@ -72,9 +72,15 @@ class WithdrawableStack[Item: Hashable]:
 
     def __len__(self) -> int:
         return len(self._stack)
-
+    
     def __str__(self) -> str:
         return f'{self._stack = }'
+    
+    def __repr__(self) -> str:
+        return f'{self._stack = }'
+    
+    def __bool__(self) -> bool:
+        return bool(self._stack)
     
 
 if __name__ == "__main__":
